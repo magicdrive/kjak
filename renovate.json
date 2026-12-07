@@ -46,6 +46,15 @@
       "automerge": false
     },
     {
+      "description": "Keep the release workflow on the reviewed Ubuntu 24.04 runner until Ubuntu 26 support is verified",
+      "matchManagers": ["github-actions"],
+      "matchFileNames": [".github/workflows/release.yml"],
+      "matchDepTypes": ["github-runner"],
+      "matchPackageNames": ["ubuntu"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "description": "Go major updates monthly",
       "matchDatasources": ["go"],
       "matchUpdateTypes": ["major"],
