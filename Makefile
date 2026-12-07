@@ -13,7 +13,7 @@ GO := GO111MODULE=on CGO_ENABLED=0 go
 # Tools, pinned (CI runs these targets too).
 #   staticcheck 2026.2.2 (v0.8.2): verified with Go 1.27.3 (go.mod toolchain).
 STATICCHECK := honnef.co/go/tools/cmd/staticcheck@v0.8.2
-GOVULNCHECK := golang.org/x/vuln/cmd/govulncheck@v1.9.0
+GOVULNCHECK := golang.org/x/vuln/cmd/govulncheck@v1.10.0
 ACTIONLINT := github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 #   golangci-lint v2.15.0 is built from source with the toolchain (go
 #   install): its release binaries are built with an older Go and cannot
@@ -25,7 +25,7 @@ TOOLS_DIR = $(BUILD_DIR)/tools
 # release (hephaestus.yaml). The version is kept in step with the commit SHA
 # of the magicdrive/hephaestus action in .github/workflows (Renovate updates
 # both).
-HEPHAESTUS_VERSION ?= v1.5.0
+HEPHAESTUS_VERSION ?= v1.5.1
 # (no VAR=value prefix: scripts/homebrew-e2e.sh runs it as a plain command)
 HEPHAESTUS ?= go run github.com/magicdrive/hephaestus@$(HEPHAESTUS_VERSION)
 
