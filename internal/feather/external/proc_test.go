@@ -84,7 +84,9 @@ func TestCritical_PluginTreeKilled(t *testing.T) {
 		defer cancel()
 		go func() {
 			for i := 0; i < 1000; i++ {
-				if _, err := os.Stat(pidfile + ".1"); err == nil {
+				_, err1 := os.Stat(pidfile + ".1")
+				_, err2 := os.Stat(pidfile + ".2")
+				if err1 == nil && err2 == nil {
 					break
 				}
 				time.Sleep(10 * time.Millisecond)
@@ -122,7 +124,9 @@ func TestCritical_ConcurrentPluginTrees(t *testing.T) {
 		waitGone(t, fmt.Sprint("plugin ", i), treePIDs(t, p))
 	}
 	for i := 0; i < 1000; i++ {
-		if _, err := os.Stat(longPID + ".1"); err == nil {
+		_, err1 := os.Stat(longPID + ".1")
+		_, err2 := os.Stat(longPID + ".2")
+		if err1 == nil && err2 == nil {
 			break
 		}
 		time.Sleep(10 * time.Millisecond)
